@@ -1,0 +1,118 @@
+/* The Victorian post office: old route by post, new route by wire.
+   A few muted inks only. Yellow is only ever the three points. */
+:root {
+  --ground: #cedce0;
+  --ink: #17212e;
+  --navy: #1d2b3f;
+  --note: #f8e47f;
+}
+@font-face { font-family: Caslon; font-weight: 400; src: url(fonts/caslon-400.woff2); font-display: swap }
+@font-face { font-family: Caslon; font-weight: 700; src: url(fonts/caslon-700.woff2); font-display: swap }
+@font-face { font-family: Caslon; font-style: italic; src: url(fonts/caslon-italic.woff2); font-display: swap }
+
+* { box-sizing: border-box; margin: 0 }
+html { background: var(--ground); -webkit-text-size-adjust: 100% }
+body { font-family: Caslon, Georgia, serif; color: var(--ink); overflow-x: hidden }
+
+header { padding: 32px 16px 26px; text-align: center }
+h1 { font-size: clamp(30px, 11.2vw, 74px); line-height: 1.04; letter-spacing: -.028em }
+h1 span { display: block }
+
+.tell { max-width: 480px; margin: 22px auto 0; background: #fff; border: 2.5px solid var(--ink); text-align: left }
+.tell p { padding: 13px 16px 14px; font-size: 16px; line-height: 1.35 }
+.tell p span { display: block }
+.tell b { font-size: clamp(14px, 4.7vw, 22px); letter-spacing: -.01em }
+.tell button { width: 100%; min-height: 50px; border: 0; border-radius: 0; background: var(--navy); color: #fff; font: 700 19px Caslon, Georgia, serif; cursor: pointer }
+.tell button:hover { background: #2c4060 }
+.tell button:focus-visible { outline: 3px solid var(--note); outline-offset: -7px }
+
+/* An invitation is long, so it shows its start and copies in full. */
+.tell p .code { display: inline-block; max-width: 9.6em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; vertical-align: bottom }
+
+
+/* The scene is one drawing in two arrangements. Positions are in the units
+   of the matching SVG's viewBox (780 x 1470 tall, 1600 x 880 wide). */
+.scene { position: relative; width: min(100%, 620px); margin: 0 auto 28px; aspect-ratio: 780 / 1470 }
+.scene img, .scene > svg { position: absolute; height: auto; display: block }
+.scene > svg { inset: 0; width: 100% }
+.cow { left: calc(4 * 100% / 780); top: calc(78 * 100% / 1470); width: calc(286 * 100% / 780) }
+.bull { left: calc(490 * 100% / 780); top: calc(62 * 100% / 1470); width: calc(286 * 100% / 780) }
+.email { left: calc(62 * 100% / 780); top: calc(406 * 100% / 1470); width: calc(656 * 100% / 780) }
+.wide { display: none !important }
+
+.string { stroke: var(--ink); stroke-width: 2.4 }
+.card { fill: var(--note); stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round }
+.peg { fill: var(--ink) }
+#note text { font: italic 14.4px Caslon, Georgia, serif; fill: var(--ink) }
+.label { font: 700 33px Caslon, Georgia, serif; fill: var(--ink); text-anchor: middle; letter-spacing: -.01em }
+.start { text-anchor: start }
+.route { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 12 9; opacity: .5 }
+.walked .route { stroke: none }
+.shoe { fill: #46505d; stroke: var(--ink); stroke-width: 1 }
+.gap { stroke: var(--ground); stroke-width: 1.4 }
+
+/* The note is there in a second. The walk takes twenty. */
+.zip { animation: zip 2.8s cubic-bezier(.6, 0, .3, 1) infinite }
+@keyframes zip {
+  0% { transform: translateX(var(--from)); opacity: 0 }
+  8% { transform: translateX(var(--from)); opacity: 1 }
+  50%, 82% { transform: translateX(var(--to)); opacity: 1 }
+  92%, 100% { transform: translateX(var(--to)); opacity: 0 }
+}
+.shoe { opacity: .5; animation: tread 24s linear infinite }
+@keyframes tread { 0% { opacity: 1 } 12%, 100% { opacity: .5 } }
+
+@media (min-width: 560px) and (max-width: 819.98px) {
+  .tell { max-width: 588px }
+}
+@media (min-width: 820px) {
+  header { padding: clamp(18px, 3.6vh, 40px) 24px clamp(14px, 2.4vh, 26px) }
+  h1 { font-size: clamp(48px, min(6vw, 9.6vh), 104px) }
+  h1 span { display: inline }
+  .tell { display: flex; width: fit-content; max-width: none; margin-top: clamp(14px, 2.2vh, 24px) }
+  .tell p { padding: 13px 34px 13px 22px; font-size: 20px; display: flex; align-items: baseline; gap: 20px }
+  .tell b { font-size: 26px }
+  .tell button { width: 124px; font-size: 21px }
+  .scene { aspect-ratio: 1600 / 880; width: min(100% - 24px, max(800px, (100svh - 252px) * 1600 / 880), 1720px); margin-bottom: 16px }
+  .cow { left: calc(10 * 100% / 1600); top: calc(57 * 100% / 880); width: calc(372 * 100% / 1600) }
+  .bull { left: calc(1218 * 100% / 1600); top: calc(34 * 100% / 880); width: calc(372 * 100% / 1600) }
+  .email { left: calc(350 * 100% / 1600); top: calc(246 * 100% / 880); width: calc(900 * 100% / 1600) }
+  .wide { display: block !important }
+  .tall { display: none !important }
+}
+/* Which agents it works with. The four cows stand on the table's top edge. */
+.herd { padding: 30px 12px 64px }
+.herd h2 { display: flex; justify-content: center; align-items: center; gap: .36em; font-size: clamp(20px, 6.2vw, 38px); letter-spacing: -.015em; white-space: nowrap }
+.herd h2 img { width: 1.9em; height: auto }
+.herd table { width: 100%; max-width: 600px; margin: 26px auto 0; table-layout: fixed; border-collapse: collapse; display: block }
+.herd thead, .herd tbody { display: block }
+.herd tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.herd thead td { display: none }
+.herd thead th { padding: 0 3px; display: flex; align-items: end }
+.herd thead img { width: 100%; height: auto; display: block; margin-bottom: -2px }
+.herd tbody { background: #fff; border: 2.5px solid var(--ink) }
+.herd tbody th { grid-column: 1 / -1; padding: 12px 8px 0; font-size: 19px; text-align: center }
+.herd tbody tr + tr { border-top: 1.4px solid var(--ink) }
+.herd tbody td { padding: 8px 2px 13px; text-align: center }
+.herd td svg { width: 38px; height: 38px; display: block; margin: 0 auto }
+.herd td small { display: block; margin-top: 5px; font: italic 14px/1.1 Caslon, Georgia, serif }
+.yes svg { fill: var(--navy) }
+.no svg { fill: #96322b }
+tbody tr:nth-child(2) svg { transform: rotate(-5deg) }
+tbody td:nth-of-type(even) svg { transform: rotate(4deg) scale(.96) }
+
+@media (min-width: 820px) {
+  .herd { padding: 56px 24px 96px }
+  .herd table { max-width: 1180px; margin-top: 40px }
+  .herd tr { grid-template-columns: minmax(0, 1.05fr) repeat(4, minmax(0, 1fr)) }
+  .herd thead td { display: block }
+  .herd thead th { padding: 0 12px }
+  .herd tbody th { grid-column: auto; padding: 0 8px 0 clamp(14px, 1.8vw, 26px); font-size: clamp(20px, 1.9vw, 26px); text-align: left; align-self: center }
+  .herd tbody td { padding: 18px 8px 20px; border-left: 1.4px solid var(--ink); min-height: 112px; display: grid; place-content: center }
+  .herd td svg { width: 52px; height: 52px }
+  .herd td small { font-size: 18px; margin-top: 6px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zip { animation: none }
+  .shoe { animation: none; opacity: .85 }
+}
