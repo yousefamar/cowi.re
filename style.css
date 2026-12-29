@@ -14,11 +14,11 @@
 html { background: var(--ground); -webkit-text-size-adjust: 100% }
 body { font-family: Caslon, Georgia, serif; color: var(--ink); overflow-x: hidden }
 
-header { padding: 32px 16px 26px; text-align: center }
+header { padding: 44px 16px 40px; text-align: center }
 h1 { font-size: clamp(30px, 11.2vw, 74px); line-height: 1.04; letter-spacing: -.028em }
 h1 span { display: block }
 
-.tell { max-width: 480px; margin: 22px auto 0; background: #fff; border: 2.5px solid var(--ink); text-align: left }
+.tell { max-width: 480px; margin: 28px auto 0; background: #fff; border: 2.5px solid var(--ink); text-align: left }
 .tell p { padding: 13px 16px 14px; font-size: 16px; line-height: 1.35 }
 .tell p span { display: block }
 .tell b { font-size: clamp(14px, 4.7vw, 22px); letter-spacing: -.01em }
@@ -31,19 +31,19 @@ h1 span { display: block }
 
 
 /* The scene is one drawing in two arrangements. Positions are in the units
-   of the matching SVG's viewBox (780 x 1470 tall, 1600 x 880 wide). */
-.scene { position: relative; width: min(100%, 620px); margin: 0 auto 28px; aspect-ratio: 780 / 1470 }
+   of the matching SVG's viewBox (780 x 1530 tall, 1600 x 990 wide). */
+.scene { position: relative; width: min(100%, 620px); margin: 0 auto 28px; aspect-ratio: 780 / 1530 }
 .scene img, .scene > svg { position: absolute; height: auto; display: block }
 .scene > svg { inset: 0; width: 100% }
-.cow { left: calc(4 * 100% / 780); top: calc(78 * 100% / 1470); width: calc(286 * 100% / 780) }
-.bull { left: calc(490 * 100% / 780); top: calc(62 * 100% / 1470); width: calc(286 * 100% / 780) }
-.email { left: calc(62 * 100% / 780); top: calc(406 * 100% / 1470); width: calc(656 * 100% / 780) }
+.cow { left: calc(4 * 100% / 780); top: calc(140.4 * 100% / 1530); width: calc(286 * 100% / 780) }
+.bull { left: calc(490 * 100% / 780); top: calc(120 * 100% / 1530); width: calc(286 * 100% / 780) }
+.email { left: calc(62 * 100% / 780); top: calc(500 * 100% / 1530); width: calc(656 * 100% / 780) }
 .wide { display: none !important }
 
 .string { stroke: var(--ink); stroke-width: 2.4 }
 .card { fill: var(--note); stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round }
 .peg { fill: var(--ink) }
-#note text { font: italic 14.4px Caslon, Georgia, serif; fill: var(--ink) }
+#note text { font: italic 17px Caslon, Georgia, serif; fill: var(--ink) }
 .label { font: 700 33px Caslon, Georgia, serif; fill: var(--ink); text-anchor: middle; letter-spacing: -.01em }
 .start { text-anchor: start }
 .route { fill: none; stroke: var(--ink); stroke-width: 5; stroke-dasharray: 12 9; opacity: .5 }
@@ -66,44 +66,45 @@ h1 span { display: block }
   .tell { max-width: 588px }
 }
 @media (min-width: 820px) {
-  header { padding: clamp(18px, 3.6vh, 40px) 24px clamp(14px, 2.4vh, 26px) }
+  header { padding: clamp(32px, 6.4vh, 72px) 24px clamp(32px, 6vh, 68px) }
   h1 { font-size: clamp(48px, min(6vw, 9.6vh), 104px) }
   h1 span { display: inline }
-  .tell { display: flex; width: fit-content; max-width: none; margin-top: clamp(14px, 2.2vh, 24px) }
+  .tell { display: flex; width: fit-content; max-width: none; margin-top: clamp(22px, 3.6vh, 40px) }
   .tell p { padding: 13px 34px 13px 22px; font-size: 20px; display: flex; align-items: baseline; gap: 20px }
-  .tell b { font-size: 26px }
+  .tell p span { white-space: nowrap }
+  .tell b { font-size: clamp(22px, 2.6vw, 26px) }
   .tell button { width: 124px; font-size: 21px }
-  .scene { aspect-ratio: 1600 / 880; width: min(100% - 24px, max(800px, (100svh - 252px) * 1600 / 880), 1720px); margin-bottom: 16px }
-  .cow { left: calc(10 * 100% / 1600); top: calc(57 * 100% / 880); width: calc(372 * 100% / 1600) }
-  .bull { left: calc(1218 * 100% / 1600); top: calc(34 * 100% / 880); width: calc(372 * 100% / 1600) }
-  .email { left: calc(350 * 100% / 1600); top: calc(246 * 100% / 880); width: calc(900 * 100% / 1600) }
+  .scene { aspect-ratio: 1600 / 990; width: min(100% - 48px, max(800px, (100svh - 180px) * 1600 / 990), 1720px); margin-bottom: 32px }
+  .cow { left: calc(10 * 100% / 1600); top: calc(125.4 * 100% / 990); width: calc(372 * 100% / 1600) }
+  .bull { left: calc(1218 * 100% / 1600); top: calc(99 * 100% / 990); width: calc(372 * 100% / 1600) }
+  .email { left: calc(350 * 100% / 1600); top: calc(400 * 100% / 990); width: calc(900 * 100% / 1600) }
   .wide { display: block !important }
   .tall { display: none !important }
 }
 /* How a call goes: one string from her can to his, with every note pegged to it.
    Odd rows turn at the right, even rows at the left. */
-.call, .rules { padding: 30px 14px 40px }
+.call, .rules { padding: 48px 14px }
 .call h2, .rules h2 { display: flex; justify-content: center; align-items: center; gap: .36em; font-size: clamp(20px, 6.2vw, 38px); letter-spacing: -.015em; white-space: nowrap }
 .call h2 img, .rules h2 img { width: 1.9em; height: auto }
 .told { max-width: 560px; margin: 26px auto 0; display: grid; gap: 20px; font-size: 18px; line-height: 1.4 }
 .told h3 { font-size: 21px; letter-spacing: -.01em }
-.told p { margin-top: 4px }
-.line { --turn: 26px; --cow: 42cqw; --peg: 6%; container-type: inline-size; list-style: none; max-width: 560px; margin: 64px auto 0; padding: 0 }
+.told p { margin-top: 4px; text-wrap: pretty }
+.line { --turn: 26px; --cow: 42cqw; --peg: 6%; container-type: inline-size; list-style: none; max-width: 560px; margin: 72px auto 0; padding: 0 }
 .line li { position: relative; display: flex; align-items: flex-start; gap: 5%; margin-top: -2px; padding-bottom: 34px; border: 0 solid var(--ink); border-width: 2px 0 }
 .line li:nth-child(odd) { margin-left: var(--turn); padding-right: var(--peg); border-right-width: 2px; border-radius: 0 var(--turn) var(--turn) 0 }
 .line li:nth-child(even) { margin-right: var(--turn); padding-left: var(--peg); border-left-width: 2px; border-radius: var(--turn) 0 0 var(--turn) }
 .line .from-mine { justify-content: flex-end }
-.line li:nth-child(6) { padding-bottom: 50px }
+.line li:nth-child(4) { padding-bottom: 56px }
 .line li:first-child { margin-left: var(--cow); padding-left: 5% }
-.line li.last { margin-right: var(--cow); padding: 0 5% 0 0; min-height: 150px; border-width: 2px 0 0; border-radius: 0 }
+.line li.last { margin-right: var(--cow); padding: 0 5% 0 0; min-height: calc(var(--cow) * .53); border-width: 2px 0 0; border-radius: 0 }
 .caller { position: absolute; top: 0; width: var(--cow); height: auto }
-.line li:first-child .caller { right: 100%; transform: translateY(-25.8%) }
+.line li:first-child .caller { right: 100%; transform: translateY(-24.8%) }
 .line li.last .caller { left: 100%; transform: translateY(-31.7%) }
 .slip { position: relative; flex: 0 1 auto; max-width: 78%; margin-top: 7px; padding: 14px 14px 13px; background: #fff; border: 2.2px solid var(--ink); font-size: 17px; line-height: 1.34; transform: rotate(-.7deg) }
 .from-mine .slip { transform: rotate(.6deg) }
 .slip::before { content: ""; position: absolute; left: calc(50% - 4px); top: -16px; width: 8px; height: 22px; background: var(--ink) }
 .slip small { display: block; font: italic 15px/1.2 Caslon, Georgia, serif }
-.slip p { margin-top: 3px }
+.slip p { margin-top: 3px; text-wrap: balance }
 .slip .you { width: fit-content; margin: 9px 0 0 auto; font-weight: 700 }
 .points { max-width: none; padding-right: 16px; white-space: nowrap; background: var(--note); font-style: italic }
 .slip mark { background: var(--note); color: inherit; padding: 0 .12em }
@@ -112,13 +113,16 @@ h1 span { display: block }
 .hammock { width: 46% }
 @keyframes sway { from { transform: rotate(-.7deg) } to { transform: rotate(.7deg) } }
 
+.points p { text-wrap: nowrap }
+.line li:nth-child(2) .slip { max-width: none }
+
 /* The rules, as a notice on the post office wall. */
 .rules ol { max-width: 560px; margin: 26px auto 0; padding: 22px 20px 24px 46px; background: #fff; border: 2.5px solid var(--ink); outline: 1.2px solid var(--ink); outline-offset: -9px; font-size: 18px; line-height: 1.4 }
 .rules li + li { margin-top: 11px }
 .rules li::marker { font-weight: 700 }
 
 /* Which agents it works with. The four cows stand on the table's top edge. */
-.herd { padding: 30px 12px 64px }
+.herd { padding: 48px 12px }
 .herd h2 { display: flex; justify-content: center; align-items: center; gap: .36em; font-size: clamp(20px, 6.2vw, 38px); letter-spacing: -.015em; white-space: nowrap }
 .herd h2 img { width: 1.9em; height: auto }
 .herd table { width: 100%; max-width: 600px; margin: 26px auto 0; table-layout: fixed; border-collapse: collapse; display: block }
@@ -139,7 +143,7 @@ tbody tr:nth-child(2) svg { transform: rotate(-5deg) }
 tbody td:nth-of-type(even) svg { transform: rotate(4deg) scale(.96) }
 
 @media (min-width: 820px) {
-  .herd { padding: 56px 24px 96px }
+  .herd { padding: 72px 24px }
   .herd table { max-width: 1180px; margin-top: 40px }
   .herd tr { grid-template-columns: minmax(0, 1.05fr) repeat(4, minmax(0, 1fr)) }
   .herd thead td { display: block }
@@ -150,7 +154,7 @@ tbody td:nth-of-type(even) svg { transform: rotate(4deg) scale(.96) }
   .herd td small { font-size: 18px; margin-top: 6px }
 }
 @media (min-width: 820px) {
-  .call, .rules { padding: 40px 24px 56px }
+  .call, .rules { padding: 72px 24px }
   .told, .line, .rules ol { max-width: 1080px }
   .told { grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 34px; font-size: 21px }
   .told h3 { font-size: 26px }
@@ -159,8 +163,7 @@ tbody td:nth-of-type(even) svg { transform: rotate(4deg) scale(.96) }
   .slip { max-width: 44%; padding: 17px 20px 16px; font-size: 21px }
   .slip small { font-size: 17px }
   .points { padding-right: 34px }
-  .line li.last { min-height: 178px }
-  .hammock { width: 38%; margin-left: auto }
+  .hammock { width: 36%; margin-left: 5% }
   .swing { width: 18%; margin-left: 5% }
   .rules ol { columns: 2; column-gap: 64px; padding: 36px 44px 38px 64px; margin-top: 36px; font-size: 21px }
   .rules li { break-inside: avoid }
